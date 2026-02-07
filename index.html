@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>buat acaa cantik 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- MUSIK LUCU -->
+  <audio id="musik" src="https://www.soundjay.com/human/sounds/cartoon-kiss-01.mp3"></audio>
+
+  <div class="card">
+    <h1>hai sayangg 💗</h1>
+
+    <p class="text">
+      klik tombol ini deh… tapi jangan marah 🫰
+    </p>
+
+    <button onclick="aksiLucu()">Klik ayy 🫰</button>
+
+    <p id="output"></p>
+  </div>
+
+  <script>
+    // BACKGROUND LIST
+    const backgrounds = [
+      "linear-gradient(135deg, #ff9a9e, #fad0c4)",
+      "linear-gradient(135deg, #a18cd1, #fbc2eb)",
+      "linear-gradient(135deg, #fbc8d4, #9795f0)",
+      "linear-gradient(135deg, #ffecd2, #fcb69f)",
+      "linear-gradient(135deg, #84fab0, #8fd3f4)"
+    ];
+
+    // TEKS RANDOM
+    const teks = [
+      "Aku sayang kamu selaluu banget banget banget 💖 mwahh 💕",
+      "kamu lucu banget hari ini 💗",
+      "peluk jauh buat kamu 🫂💕",
+      "eh kok makin gemes sih 🐻",
+      "fix kamu bikin aku senyum sendiri 💖"
+    ];
+
+    let bgIndex = 0;
+
+    function aksiLucu() {
+      // GANTI BACKGROUND + MOTIF
+      document.body.style.background =
+        `repeating-linear-gradient(
+          45deg,
+          rgba(255,255,255,0.25),
+          rgba(255,255,255,0.25) 10px,
+          rgba(255,255,255,0.4) 10px,
+          rgba(255,255,255,0.4) 20px
+        ), ${backgrounds[bgIndex]}`;
+
+      bgIndex = (bgIndex + 1) % backgrounds.length;
+
+      // MUSIK
+      document.getElementById("musik").play();
+
+      // TEKS RANDOM
+      const out = document.getElementById("output");
+      out.innerHTML = teks[Math.floor(Math.random() * teks.length)];
+
+      // HUJAN EMOJI
+      for (let i = 0; i < 15; i++) {
+        buatEmoji();
+      }
+    }
+
+    function buatEmoji() {
+      const emoji = document.createElement("div");
+      emoji.className = "emoji";
+      emoji.innerHTML = ["💖","🌷","🐻","🫰","💕"][Math.floor(Math.random()*5)];
+      emoji.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(emoji);
+
+      setTimeout(() => emoji.remove(), 3000);
+    }
+  </script>
+
+</body>
+</html>
